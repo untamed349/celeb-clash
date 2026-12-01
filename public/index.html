@@ -1359,7 +1359,8 @@ function statBars(i,x,y,w){STATS[i].forEach(([n,v],k)=>{const yy=y+k*26;tx(n,x,y
  rrp(x+70,yy+3,Math.max(12,(w-70)*v),12,6);const g=X.createLinearGradient(x+70,0,x+w,0);g.addColorStop(0,CH[i].c);g.addColorStop(1,colA(i));X.fillStyle=g;X.fill();
  for(let s=1;s<5;s++){X.fillStyle='rgba(10,6,30,.55)';X.fillRect(x+70+(w-70)*s/5-1,yy+3,2,12)}})}
 function starInfo(i,x,y,w){const c=CH[i],wp=WP[c.wk];otx(c.n.toUpperCase(),x,y,30,'#fff','left','#140a2e',6);tx(c.e.toUpperCase(),x,y+22,13,colA(i));
- statBars(i,x,y+38,w);tx('⚔ '+wp.n+': '+(c.d||'').split('.')[0].replace(/^[^:]*:\s*/,''),x,y+180,13,'#e6e0ff');tx('✦ '+SIGN[i],x,y+200,13,'#e6e0ff')}
+ statBars(i,x,y+38,w);tx('⚔ '+wp.n+': '+(c.d||'').split('.')[0].replace(/^[^:]*:\s*/,''),x,y+180,13,'#e6e0ff');tx('✦ '+SIGN[i],x,y+200,13,'#e6e0ff');tx('★ '+TRAIT[i],x,y+219,13,'#ffd166')}
+const TRAIT=['3 jumps. With wings: hold jump to glide','Fastest punches. Charge punch has armour','Fastest runner with the longest kicks','Hardest heavies. The pan sets rivals on fire'];
 
 // ---------- HOME ----------
 MI2.length=0;
@@ -1407,7 +1408,7 @@ charsDraw=function(){hdr('STARS');const i=CV;
  pnl(28,190,404,332,'rgba(10,6,30,.55)','rgba(255,255,255,.15)');const sg=X.createRadialGradient(230,350,10,230,350,200);sg.addColorStop(0,colA(i)+'55');sg.addColorStop(1,'rgba(0,0,0,0)');X.fillStyle=sg;X.fillRect(28,186,404,336);
  pedestal(230,470,colA(i));pv(i,230,470,2.9,1);
  pnl(448,96,488,426,'rgba(10,6,30,.62)','rgba(255,255,255,.18)');starInfo(i,470,140,440);
- tx('SKIN: '+SKINS[i][effSk(i)].n,470,372,13,'#fff');
+ tx('SKIN: '+SKINS[i][effSk(i)].n,470,380,12,'#cfc8ff');
  btn(470,392,214,56,'CUSTOMIZE',{col:'blue',icon:'🎨',fs:20,id:'cust',fn:()=>{sfx('sel');st='cust'}});
  const m=s1==i;btn(700,392,214,56,m?'YOUR MAIN':'SET AS MAIN',{col:m?'dark':'gold',icon:m?'✔':'★',fs:20,id:'main',fn:()=>{if(!m){s1=i;if(s2==s1)cyc(1);SV.main=i;save();sfx('sel')}}});
  btn(470,458,444,50,'PLAY AS '+CH[i].n.toUpperCase(),{col:'gold',pulse:1,icon:'▶',fs:20,id:'pas',fn:()=>{s1=i;if(s2==s1)cyc(1);SV.main=i;save();sfx('sel');st='modes'}})};
@@ -1573,11 +1574,11 @@ drawF2=function(p){const last=p._ld==null?p.d:p._ld;if(p.d>last+.5)p.hft=t;if(p.
 // Scream: after a short wind-up, everyone within 100px is blasted away and damaged.
 let SCRP=[],SCRV=[];
 const _ss22=sigSide;
-sigSide=function(p){if(p.ch.ac!=='mus'&&p.ch.ac!=='com')return _ss22(p);const c=p.ch,r=c.pr;p.sc=Math.max(r.cd,160);p.scm=p.sc;sfx('s'+c.e);mvEv(p,'ss');SCRP.push({p,t:7,sm:staleMul(p,'ssp')})};
+sigSide=function(p){if(p.ch.ac!=='mus'&&p.ch.ac!=='com')return _ss22(p);const c=p.ch,r=c.pr;p.sc=Math.max(r.cd,210);p.scm=p.sc;sfx('s'+c.e);mvEv(p,'ss');SCRP.push({p,t:7,sm:staleMul(p,'ssp')})};
 function screamTick(){SCRP=SCRP.filter(s=>{if(--s.t>0)return true;const p=s.p;if(p.dead||p.rsp>0)return false;const cx=p.x+p.f*6,cy=p.y-36;
   SCRV.push({x:cx,y:cy,t:0,f:p.f,c:p.ch.a});SK=Math.max(SK,14);ZP=Math.min(.16,ZP+.05);sfx('heavy');
   for(const o of P){if(o===p||o.dead||o.rsp>0||(p.tm&&o.tm===p.tm))continue;const dx=o.x-cx,dy=o.y-30-cy,d=Math.hypot(dx,dy);
-   if(d<=100+14){const dir=Math.sign(dx)||p.f;HITSRC=null;hurt(o,Math.round(10*s.sm),12+(100-Math.min(100,d))*.05,dir,p,[dir*1,-.55])}}
+   if(d<=100+14){const dir=Math.sign(dx)||p.f;HITSRC=null;hurt(o,Math.round(8*s.sm),9.5+(100-Math.min(100,d))*.04,dir,p,[dir*1,-.55])}}
   if(BB&&!BB.rs){const dx=BB.x-cx,dy=BB.y-cy,d=Math.hypot(dx,dy);if(d<120){BB.vx+=dx/(d||1)*12;BB.vy-=7}}
   return false});SCRV=SCRV.filter(v=>++v.t<28)}
 function screamDraw(){if(st=='replay')return;SCRV.forEach(v=>{const f=v.t/28;X.save();X.globalCompositeOperation='lighter';
@@ -1600,4 +1601,48 @@ const _nmOfW=nameOf;nameOf=function(p){if(window.CCNET&&p){if(p.isMe||p.by===CCN
 const _odW=onlineDraw;onlineDraw=function(){_odW();if(!NET.room||!window.CCNET)return;
  if(!NET.room.connected())tx('Connecting to the game server...',284,240,15,'#ffd166','center');
  tx('You: '+CCNET.user.name(),46,508,14,'#e8e2ff');if(!NET.role)btn(400,486,124,30,'Rename',{col:'dark',fs:13,id:'ren',fn:nameOpen})};
+
+// ================= MOD23: fun pass: smarter CPU recovery, fair edges, star identities, combos =================
+// 1) CPU never walks off the main stage, and recovers properly (every frame, no reaction lag).
+const _aiw23=aiw;
+aiw=function(p,o){if(p.dummy&&!TR.fight)return _aiw23(p,o);const M=PL[0];
+ if(p.lg){const s=p.lg;return[s>0?1:0,s<0?1:0,0,0,0,0,0,0,0]}
+ const onSoft=p.g&&PL.some((q,i)=>i>0&&Math.abs(p.y-q.y)<2&&p.x>q.x-2&&p.x<q.x+q.w+2);const off=!onSoft&&(p.x<M.x-2||p.x>M.x+M.w+2||p.y>M.y+6);
+ if(off&&!(p.hs>0)&&mode!='ball'){const side=p.x<M.x+M.w/2?-1:1,ex=side<0?M.x-14:M.x+M.w+14,under=p.x>M.x-6&&p.x<M.x+M.w+6&&p.y>M.y;
+  const tx=under?ex+side*40:ex,dxr=tx-p.x;let L=dxr<-6?1:0,R=dxr>6?1:0,U=0,S=0;
+  p._ru=!p._ru;
+  if(p.j>0&&p.vy>1.2&&p.y>M.y-40)U=p._ru?1:0;
+  else if(p.j<=0&&p.vy>1.5&&p.y>M.y-10&&p.sc<=0&&!p.mv&&!under){U=1;S=1}
+  return[L,R,U,0,0,S,0,0,0]}
+ const a=_aiw23(p,o);
+ if(a&&p.g&&p.y>=M.y-1){if(p.x<M.x+22)a[0]=0;if(p.x>M.x+M.w-22)a[1]=0}
+ return a};
+// 2) Friendlier ledge grab: wider catch zone around both edges.
+ledgeTick=(function(){const base=ledgeTick;return function(p,L,R,U,D){const M=PL[0];
+ if(!p.lg&&!p.g&&!(p.lgc>0)&&!p.mv&&!(p.hs>0)&&!(p.dgT>0)&&p.y>M.y-4&&p.y<M.y+112){const nl=p.x<M.x+2&&p.x>M.x-46,nr=p.x>M.x+M.w-2&&p.x<M.x+M.w+46;
+  if(nl||nr){p.lg=nl?-1:1;p.lgt=0;p.lgr=U;p.j=2;p.ad=0;p.inv=Math.max(p.inv,20);sfx('land');mvEv(p,'ledge');return base(p,L,R,U,D)}}
+ return base(p,L,R,U,D)}})();
+// 3) Star identities
+CH.forEach(c=>{if(c.ac=='ath'){c.sp=5.1}});WP.boots.rg=80;WP.boots.dmg=12;
+const _sm23=startMove;startMove=function(p,k){_sm23(p,k);const ac=p.ch.ac,d=MV[k];
+ if(ac=='com'&&(k=='jab'||k=='lup'||k=='ldn')){p.ac=Math.round(p.ac*.8)}         // Crater Ifi: fastest hands
+ if(ac=='chef'&&d.heavy&&p.mv)p.mv.dm*=1.2;                                       // Chef Pepper: heavier heavies
+ if(ac=='ath'&&p.mv&&!d.sig)p.mv.rb=(p.mv.rb||0)+12};                              // Striker Sam: long legs
+const _hurt23=hurt;
+hurt=function(o,dmg,kb,dir,att,ang){
+ // Crater Ifi: super armour during the wind-up of his charge punch (takes the damage, keeps punching)
+ if(o.ch.ac=='com'&&o.mv&&o.mv.k=='hc'&&o.mv.t<o.mv.d.a0&&!(o.inv>0)&&!(o.pw=='shield'&&o.pt>0)){o.d+=dmg;DN.push({x:o.x,y:o.y-70,v:Math.round(dmg),t:42,vx:0});spark(o.x,o.y-30,10,'#ffcf5a');sfx('hit');FT.push({x:o.x,y:o.y-96,s:'ARMOR!',t:30});HITSRC=null;return}
+ const pre=o.hs>0,d0=o.d;_hurt23(o,dmg,kb,dir,att,ang);if(o.d<=d0||!att||att===o)return;
+ // Chef Pepper's pan sets rivals on fire for a moment
+ if(att.ch&&att.ch.ac=='chef'&&att.aw=='pan')o.burn=110;
+ // combos: hits that land while the target is still reeling
+ if(pre&&att._cv===o&&t-(att._ct||0)<70)att.combo=(att.combo||1)+1;else att.combo=1;att._cv=o;att._ct=t;
+ if(att.combo>=3){FT.push({x:o.x,y:o.y-112,s:att.combo+' HIT COMBO!',t:44});if(att.combo==5)announce('COMBO!')}};
+const _upd23=upd;
+upd=function(p,o,k){_upd23(p,o,k);
+ if(p.burn>0){p.burn--;if(p.burn%28==0&&!p.dead&&!(p.rsp>0)){p.d+=1.5;spark(p.x,p.y-30,6,'#ff7a1a');DN.push({x:p.x,y:p.y-70,v:'🔥',t:30,vx:0})}if(p.dead||p.rsp>0)p.burn=0}
+ if(p.ch.ac=='mus'&&p.g&&p.j<3)p.j=3;                                                // AraDeKay: 3 jumps always
+ if(p.ch.ac=='mus'&&p.wp&&p.wp.k=='mic'&&p.wp.u>0){                // AraDeKay with wings: 3 jumps + glide
+  const hold=p.cpu?(p.vy>2.4&&(p.x<PL[0].x||p.x>PL[0].x+PL[0].w||p.y>PL[0].y)):(k&&keys[k.u]);if(!p.g&&hold&&p.vy>2.4&&!(p.hs>0)){p.vy=2.4;if(t%6==0)PA.push({x:p.x-p.f*10,y:p.y-40,vx:-p.f,vy:.5,l:20,m:20,r:3,col:'rgba(40,40,50,.5)',g:0})}}};
+
 </script></body></html>
